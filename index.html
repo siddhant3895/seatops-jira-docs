@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeatOps for Jira — Documentation | Cadance</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">SeatOps for Jira · Cadance</a>
+    <nav>
+      <a href="index.html">Docs</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="eula.html">EULA</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+  <main>
+    <span class="badge">100% Runs on Atlassian Forge · Zero External Egress</span>
+    <h1>SeatOps for Jira — User Export & License Optimizer</h1>
+    <p>Identify idle Jira Cloud seats, estimate monthly and annual license waste, export SOC2 / ISO 27001 user-group access matrices, and safely reclaim unused licenses without Org Admin API keys or external servers.</p>
+
+    <h2>Key Features</h2>
+    <ul>
+      <li><strong>Idle Seat Discovery (30 / 60 / 90-day windows):</strong> Scans active Atlassian users and recent Jira JQL activity (created, assigned, updated, commented, or reported issues) to surface unused seats.</li>
+      <li><strong>License Savings Calculator:</strong> Enter your per-seat Jira Cloud rate to calculate instant monthly and annual savings.</li>
+      <li><strong>1-Click SOC2 / ISO 27001 CSV Exports:</strong> Generate a complete active User-to-Group Access Matrix CSV or an Idle Seat Savings CSV directly inside Jira Admin.</li>
+      <li><strong>Safe Bulk Seat Reclamation:</strong> Automatically locks Site Admins, Org Admins, and your own account (<code>Admin / Protected</code>), shows a Dry-Run Preview with estimated savings, and requires typed <code>RECLAIM</code> confirmation before removing users from a license group.</li>
+    </ul>
+
+    <h2>Permissions Used</h2>
+    <div class="card">
+      <ul>
+        <li><code>read:jira-user</code> — Lists active Atlassian users and group memberships.</li>
+        <li><code>read:jira-work</code> — Queries recent JQL issue activity to determine idle status.</li>
+        <li><code>manage:jira-configuration</code> — Removes explicitly confirmed non-admin users from a selected license/access group.</li>
+      </ul>
+    </div>
+
+    <h2>Getting Started</h2>
+    <ol>
+      <li>Install <strong>SeatOps for Jira</strong> from the Atlassian Marketplace.</li>
+      <li>Open <strong>Jira Settings → Apps → SeatOps for Jira</strong>.</li>
+      <li>Choose an idle window (30, 60, or 90 days) and your per-seat cost to review idle users, export CSV reports, or run a Dry-Run seat reclamation.</li>
+    </ol>
+  </main>
+  <footer>© 2026 Cadance. All rights reserved.</footer>
+</body>
+</html>
