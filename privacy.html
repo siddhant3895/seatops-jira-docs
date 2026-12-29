@@ -25,7 +25,7 @@
     </div>
 
     <h2>1. Data Processed</h2>
-    <p>When a Jira Administrator opens SeatOps for Jira, the app temporarily reads active Atlassian user profiles (account ID, display name, email if visible to the caller), group memberships, and recent Jira issue activity timestamps via official Jira Cloud REST APIs.</p>
+    <p>When a Jira Administrator opens SeatOps for Jira, the app temporarily reads active Atlassian user profiles (account ID, display name, email if visible to the caller), group memberships, and recent Jira issue activity timestamps and product access group settings via official Jira Cloud REST APIs. In the preview version with Match dates, administrators may also paste user IDs and last-seen dates from a local export. These dates stay in session memory and are cleared on rescan, reload or when the administrator clears them. Reports copied by administrators remain under their control.</p>
 
     <h2>2. Data Storage & Retention</h2>
     <p>SeatOps for Jira does <strong>not</strong> store, persist, log, or cache personal data or Jira content on external servers, databases, or third-party services. All scan results and CSV exports are generated transiently in memory during the administrator's active session.</p>

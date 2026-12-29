@@ -19,30 +19,38 @@
   <main>
     <span class="badge">100% Runs on Atlassian Forge · Zero External Egress</span>
     <h1>SeatOps for Jira — User Export & License Optimizer</h1>
-    <p>Identify idle Jira Cloud seats, estimate monthly and annual license waste, export SOC2 / ISO 27001 user-group access matrices, and safely reclaim unused licenses without Org Admin API keys or external servers.</p>
+    <p>Review possible unused Jira Cloud seats, estimate potential savings, export SOC2 / ISO 27001 user-group access matrices, and remove selected group memberships without Org Admin API keys or external servers.</p>
 
     <h2>Key Features</h2>
     <ul>
-      <li><strong>Idle Seat Discovery (30 / 60 / 90-day windows):</strong> Scans active Atlassian users and recent Jira JQL activity (created, assigned, updated, commented, or reported issues) to surface unused seats.</li>
-      <li><strong>License Savings Calculator:</strong> Enter your per-seat Jira Cloud rate to calculate instant monthly and annual savings.</li>
-      <li><strong>1-Click SOC2 / ISO 27001 CSV Exports:</strong> Generate a complete active User-to-Group Access Matrix CSV or an Idle Seat Savings CSV directly inside Jira Admin.</li>
-      <li><strong>Safe Bulk Seat Reclamation:</strong> Automatically locks Site Admins, Org Admins, and your own account (<code>Admin / Protected</code>), shows a Dry-Run Preview with estimated savings, and requires typed <code>RECLAIM</code> confirmation before removing users from a license group.</li>
+      <li><strong>Idle Seat Discovery (30 / 60 / 90-day windows):</strong> Checks visible issues updated within the selected window for users listed as assignee, reporter or creator. A match does not establish who made the update. Readers and users who only comment may have no match. Confirm actual use with account owners before changing access.</li>
+      <li><strong>Potential savings:</strong> Treat savings as an upper bound. In the preview version with Match dates, select a Jira product and group. Only users with an older recorded visit, no matching issue, and that one known access group count toward the estimate. Actual savings can be zero.</li>
+      <li><strong>Reports:</strong> Copy the user and group CSV, the potential savings CSV or the session’s group removal log.</li>
+      <li><strong>Group removal:</strong> Check your own account, admin roles, group permissions and other access paths before confirming. The preview version rechecks memberships before each change.</li>
     </ul>
 
     <h2>Permissions Used</h2>
     <div class="card">
       <ul>
         <li><code>read:jira-user</code> — Lists active Atlassian users and group memberships.</li>
-        <li><code>read:jira-work</code> — Queries recent JQL issue activity to determine idle status.</li>
-        <li><code>manage:jira-configuration</code> — Removes explicitly confirmed non-admin users from a selected license/access group.</li>
+        <li><code>read:jira-work</code> — Queries recent JQL issue activity to identify accounts for review.</li>
+        <li><code>manage:jira-configuration</code> — Allows product access group lookup and removal of confirmed members from the selected group.</li>
       </ul>
     </div>
 
     <h2>Getting Started</h2>
     <ol>
-      <li>Install <strong>SeatOps for Jira</strong> from the Atlassian Marketplace.</li>
+      <li>On a site with SeatOps installed, sign in as a Jira administrator.</li>
       <li>Open <strong>Jira Settings → Apps → SeatOps for Jira</strong>.</li>
-      <li>Choose an idle window (30, 60, or 90 days) and your per-seat cost to review idle users, export CSV reports, or run a Dry-Run seat reclamation.</li>
+      <li>Choose a review period, check the user and group report and confirm actual usage independently. Before removing a membership, review the target group and users in the preview. Save the audit log before closing the view.</li>
+    </ol>
+    <h2>Preview version with Match dates</h2>
+    <p>Use the following steps only if your installation shows the Match dates button.</p>
+    <ol>
+      <li>Select the Jira product, the access group and a 30, 60 or 90 day review period. Up to 1,000 active user records are included.</li>
+      <li>Open a fresh Atlassian admin user export in a spreadsheet. Copy only the <strong>User id</strong> and <strong>Last seen in Jira</strong> columns for this site in that order. Use one row per ID, omit unknown dates and format dates as YYYY-MM-DD. Paste the two tab-separated columns into SeatOps and choose <strong>Match dates</strong>.</li>
+      <li>Enter the monthly price per seat to see an upper bound. Confirm usage with account owners and check whether your billing tier would change.</li>
+      <li>Preview the precise group and IDs. To confirm, type <code>RECLAIM</code> or, for manual selections with missing dates, <code>REVIEWED RECLAIM</code>. Save the audit log and verify remaining access.</li>
     </ol>
   </main>
   <footer>© 2026 Cadance. All rights reserved.</footer>
